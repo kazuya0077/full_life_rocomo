@@ -33,21 +33,25 @@ export interface SpreadsheetData {
  */
 export const sendToSpreadsheet = async (data: SpreadsheetData): Promise<{ result: string; error?: string }> => {
     try {
-        await fetch(GAS_WEB_APP_URL, {
+        const response = await fetch(GAS_WEB_APP_URL, {
             method: 'POST',
-            mode: 'no-cors', // CORSを回避（GASはno-corsモードが必要な場合がある）
             headers: {
                 'Content-Type': 'text/plain;charset=utf-8',
             },
             body: JSON.stringify(data),
         });
 
-        // no-corsモードの場合、レスポンスは読み取れないため成功とみなす
-        // CORSが設定されている場合は以下のコードを使用
-        // const result = await response.json();
-        // return result;
-
-        return { result: 'success' };
+        // レスポンスを読み取って成功/失敗を判定
+        try {
+            const result = await response.json();
+            return result;
+        } catch {
+            // JSONパース失敗時（レスポンスが空やHTML等）
+            if (response.ok) {
+                return { result: 'success' };
+            }
+            return { result: 'error', error: `HTTPステータス: ${response.status}` };
+        }
     } catch (error) {
         console.error('スプレッドシート送信エラー:', error);
         return {
