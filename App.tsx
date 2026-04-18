@@ -215,16 +215,16 @@ const App: React.FC = () => {
       const response = await sendToSpreadsheet(data);
 
       if (response.result === 'success') {
-        setSendResult({ success: true, message: '送信しました。数秒後にスプレッドシートをご確認ください' });
-        alert('送信しました。数秒後にスプレッドシートをご確認ください');
+        setSendResult({ success: true, message: '成功しました' });
+        alert('成功しました');
       } else {
-        setSendResult({ success: false, message: response.error || '送信に失敗しました' });
-        alert('送信に失敗しました: ' + (response.error || '不明なエラー'));
+        setSendResult({ success: false, message: '失敗しました: ' + (response.error || '不明なエラー') });
+        alert('失敗しました: ' + (response.error || '不明なエラー'));
       }
     } catch (error) {
       console.error('スプレッドシート送信エラー:', error);
-      setSendResult({ success: false, message: 'ネットワークエラーが発生しました' });
-      alert('ネットワークエラーが発生しました。');
+      setSendResult({ success: false, message: '失敗しました（ネットワークエラー）' });
+      alert('失敗しました（ネットワークエラー）');
     } finally {
       setIsSendingData(false);
     }
