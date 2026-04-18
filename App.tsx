@@ -215,8 +215,8 @@ const App: React.FC = () => {
       const response = await sendToSpreadsheet(data);
 
       if (response.result === 'success') {
-        setSendResult({ success: true, message: 'スプレッドシートに保存しました！' });
-        alert('スプレッドシートに保存しました！');
+        setSendResult({ success: true, message: '送信しました。数秒後にスプレッドシートをご確認ください' });
+        alert('送信しました。数秒後にスプレッドシートをご確認ください');
       } else {
         setSendResult({ success: false, message: response.error || '送信に失敗しました' });
         alert('送信に失敗しました: ' + (response.error || '不明なエラー'));
